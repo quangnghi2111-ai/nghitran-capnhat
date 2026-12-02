@@ -1,11 +1,11 @@
 {
  "app": "photo",
- "version": "1.7.8",
- "date": "17/11/2026",
- "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.7.8_Setup.exe",
- "size": 92697219,
- "sha256": "6c8058e30f5f0596e9fbe1fb4986090451c78937616be52e977458c5cece3a66",
- "notes": "- Sửa lỗi giao diện phần mềm\n- Tải tự động lỗi thì có thêm dòng \"Tải bằng trình duyệt\".",
+ "version": "1.8.0",
+ "date": "02/12/2026",
+ "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.8.0_Setup.exe",
+ "size": 92706337,
+ "sha256": "2b82aac5093792419ff543dfbab0b2ce56e048426f8af7b8be3249cad1525326",
+ "notes": "- Menu gọn hơn: \"Hàng loạt\" thành \"Xử lý nhiều ảnh\" (có nút Làm nhanh: Gửi Zalo, Nộp hồ sơ online, HEIC → JPG…), \"Tiện ích\" thành \"In ảnh thẻ\".\n- Nút \"Thuộc tính máy in\" mở đúng cửa sổ cài đặt của máy in (chọn loại giấy bóng, chất lượng in…).\n- Mở ảnh từ thư mục: cửa sổ phần mềm hiện lên trên cùng, không còn nằm dưới thư mục.",
  "bat_buoc": false,
- "sig": "fff527d66d37bf79c5a24be221a6e77cc031555a98f096e976aa8b9421cd5a56fe0a6a11f10a86297d122934dcbcf3b5290f05921e46bc66528822eecd522008"
+ "sig": "efe53e219dd5b003b89e902c9ad04c3c927643653bb5153afb19e5d0979a998dcb5f1c6f12c74b00014226e2d1dc138e236e0f6d7829e30a59ffd84a269da20d"
 }
