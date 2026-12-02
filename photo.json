@@ -1,11 +1,11 @@
 {
  "app": "photo",
- "version": "1.8.0",
+ "version": "1.8.1",
  "date": "02/12/2026",
- "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.8.0_Setup.exe",
- "size": 92706337,
- "sha256": "2b82aac5093792419ff543dfbab0b2ce56e048426f8af7b8be3249cad1525326",
- "notes": "- Menu gọn hơn: \"Hàng loạt\" thành \"Xử lý nhiều ảnh\" (có nút Làm nhanh: Gửi Zalo, Nộp hồ sơ online, HEIC → JPG…), \"Tiện ích\" thành \"In ảnh thẻ\".\n- Nút \"Thuộc tính máy in\" mở đúng cửa sổ cài đặt của máy in (chọn loại giấy bóng, chất lượng in…).\n- Mở ảnh từ thư mục: cửa sổ phần mềm hiện lên trên cùng, không còn nằm dưới thư mục.",
+ "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.8.1_Setup.exe",
+ "size": 92866775,
+ "sha256": "2e62260f6de5f8b60057db2769bc3f07eecbd7559c5089d5520ef8707fb96103",
+ "notes": "- Phần mềm xem ảnh, chỉnh sửa ảnh cơ bản\n- In thẻ 3x4, 4x6 tự động trên khổ giấy\n- Có vấn đề hay góp ý xin liên hệ: 0938084583 (zalo anh Nghi)\n- Cám ơn Quý khách!!!",
  "bat_buoc": false,
- "sig": "efe53e219dd5b003b89e902c9ad04c3c927643653bb5153afb19e5d0979a998dcb5f1c6f12c74b00014226e2d1dc138e236e0f6d7829e30a59ffd84a269da20d"
+ "sig": "44b33a26403f9df8b0400402c890cc781053cf5dfeefba4a88f8262ffd8856aed45cbc350f679af7833bbb579f839721cae38e7f30b3310e4fdfa548a24f8607"
 }
