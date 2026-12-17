@@ -1,11 +1,11 @@
 {
  "app": "photo",
- "version": "1.8.3",
- "date": "12/12/2026",
- "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.8.3_Setup.exe",
- "size": 94547337,
- "sha256": "4a2fc9f7499869e7197df32a53b5c4a67306f31977f863ca5ded7d550e334545",
- "notes": "- Phần mềm xem ảnh, chỉnh sửa ảnh cơ bản\n- In thẻ 3x4, 4x6 tự động trên khổ giấy\n- Mới: In CCCD đúng cỡ thật 85,6 x 54 mm (mặt trước, mặt sau trên 1 tờ giấy)\n- Phần mềm đổi tên thành NT Photo, kích hoạt và dữ liệu giữ nguyên\n- Có vấn đề hay góp ý xin liên hệ: 0938084583 (zalo anh Nghi)\n- Cám ơn Quý khách!!!",
+ "version": "1.8.4",
+ "date": "17/12/2026",
+ "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.8.4_Setup.exe",
+ "size": 94558772,
+ "sha256": "c505ecf63fde3aeb3f8823fb08f1bbee99de00b0018ca17caa34176d40b3239a",
+ "notes": "- Sửa lỗi ảnh thẻ: chọn nền trắng / xanh không còn mất tóc, mất trán, mất lòng trắng mắt\n- Mới: In CCCD nhiều người chung 1 tờ giấy\n- Có vấn đề hay góp ý xin liên hệ: 0938084583 (zalo anh Nghi)\n- Cám ơn Quý khách!!!",
  "bat_buoc": false,
- "sig": "3e608f702b44c979ade115b7dedc3410127d80c0c5b4286bfdd8da577c58dd0deeef3cac1f0306d283f8013d95b70e4517d1822b66b6eb2200d9b50fa4ab2606"
+ "sig": "5887ba54b85d12f1b650c52d51ceec46eb9db115b49dce55db03e7c58b01e1babecfd29cff083452ba88ebbc5f13774773d6584a66d3f8e48cfd8e98afa62002"
 }
