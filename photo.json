@@ -1,11 +1,11 @@
 {
  "app": "photo",
- "version": "1.8.4",
- "date": "17/12/2026",
- "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.8.4_Setup.exe",
- "size": 94558772,
- "sha256": "c505ecf63fde3aeb3f8823fb08f1bbee99de00b0018ca17caa34176d40b3239a",
- "notes": "- Sửa lỗi ảnh thẻ: chọn nền trắng / xanh không còn mất tóc, mất trán, mất lòng trắng mắt\n- Mới: In CCCD nhiều người chung 1 tờ giấy\n- Có vấn đề hay góp ý xin liên hệ: 0938084583 (zalo anh Nghi)\n- Cám ơn Quý khách!!!",
+ "version": "1.9.0",
+ "date": "22/12/2026",
+ "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.9.0_Setup.exe",
+ "size": 93241824,
+ "sha256": "6739a923e025f09cbb7a6a07be1c1aa53dd9fb684b75c1f7af887ca6acc8a3b8",
+ "notes": "- Giao diện mới sáng, chữ to, dễ nhìn; nút làm gì ghi rõ việc đó\n- In ảnh thẻ, In CCCD, In nhiều ảnh: chọn máy in ngay trên màn hình, bấm 1 nút là in đúng cỡ thật\n- Xử lý nhiều ảnh: 6 việc làm sẵn (Gửi Zalo, Nộp hồ sơ online, Giấy tờ để in…), bấm 1 ô là xong\n- Có vấn đề hay góp ý xin liên hệ: 0938084583 (zalo anh Nghi)\n- Cám ơn Quý khách!!!",
  "bat_buoc": false,
- "sig": "5887ba54b85d12f1b650c52d51ceec46eb9db115b49dce55db03e7c58b01e1babecfd29cff083452ba88ebbc5f13774773d6584a66d3f8e48cfd8e98afa62002"
+ "sig": "3febfad8193eecdebf5d1dc695669f21beea0284ccb4491fbf7c37fcf216a282757432ecdd8dd1a84561cc7c9b362a3c273e9cab9d7c618f5546e4d1de6dd90d"
 }
