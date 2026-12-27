@@ -1,14 +1,14 @@
 {
  "app": "pdf",
- "version": "1.6.18",
- "date": "25/12/2026",
- "url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/pdf-1.6.18/NGHI_TRAN_PDF_CaiDat_1.6.18.exe",
- "size": 122535559,
- "sha256": "564bf2cfa99d4dd565cabdb38388a2a7191a2734348548272399feec36dacdb1",
+ "version": "1.6.19",
+ "date": "27/12/2026",
+ "url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/pdf-1.6.19/NGHI_TRAN_PDF_CaiDat_1.6.19.exe",
+ "size": 122751506,
+ "sha256": "604b956fd5ec53b91d106eb2a1ec462f923dee3db050e044233e6a0410d11c27",
  "notes": "- Món quà tri ân của Nghi Trần dành cho khách hàng\n- Sửa lỗi phần mềm\n- Mọi vấn đề về phần mềm trong quá trình sử dụng xin góp ý qua zalo: 0938084583 (anh Nghi)\n- Xin Cám ơn !",
  "bat_buoc": false,
  "tang_den": "2027-11-20",
  "thong_ke": "https://script.google.com/macros/s/AKfycbw9mGjcjp8MqXeI8OzVAXD5-nrLZcYhfUqhz1oEqmlFUpHIswE1OZnYBow5omn1Z_qJ/exec",
- "ky_luc": 1798169597,
- "sig": "9f26e8cc6ea6be2d03b35d0fbec26d34df16f5d52d09404c26351449a2f28c444f98695efd98c8da14e6918039303a529d504fa8168b436de8af0e4a2255ef00"
+ "ky_luc": 1798385963,
+ "sig": "f1cc53b4ed25d83e92a906b51dc396a8ea367e52f1190d27bb0213cc20f124343a2d4d63256321f762f6e27c153bb66f0f6eb9495d415cfca185c4031a704b0a"
 }
