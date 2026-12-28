@@ -1,0 +1,15 @@
+{
+  "name": "NT Kido – Phụ huynh",
+  "short_name": "NT Kido",
+  "description": "Xem và điều khiển máy tính của con có cài NT Kido.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F7F6",
+  "theme_color": "#0F766E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
