@@ -1,16 +1,16 @@
 {
  "app": "lichgio",
- "version": "1.1.1",
+ "version": "1.1.2",
  "date": "01/01/2027",
- "notes": "- Giúp tác giả biết số máy đang dùng: khi mở, app báo ẩn danh mỗi ngày 1 lần (mã máy đã băm, phiên bản, máy tính hay điện thoại). Không gửi tên, ngày giỗ hay tài khoản Google.\n- Điện thoại: nút \"Thêm widget ra màn hình chính\" trong Cài đặt (cỡ 4x2 hoặc 4x4), bấm \"Thêm\" là widget nằm ngay trên màn hình. Máy không hỗ trợ thì có hướng dẫn 4 bước kèm hình.",
+ "notes": "- Thêm nút Góp ý / Báo lỗi (Cài đặt > Phiên bản và cập nhật): gửi thẳng cho Nghi Trần Software, kèm ảnh chụp cửa sổ app nếu cần.\n- Mất mạng vẫn viết được, có mạng app tự gửi.",
  "bat_buoc": false,
- "ky_luc": 1798775439,
- "win_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.1/NT_LichGio_CaiDat_1.1.1.exe",
- "win_size": 78647551,
- "win_sha256": "a64d97f6f24195e7fffe93ce0fa5faf8fed67ee16fc8a1a39d39dbcb46ac0e7e",
- "apk_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.1/NT_LichGio_1.1.1.apk",
- "apk_size": 369248,
- "apk_sha256": "c71518f3956b8e790c309dd902332184462f5daac63021cd6e90db7a409c14b5",
- "apk_ma": 10101,
- "sig": "af2661f39d38a9518d5ca325cd5e205c00d4e4ad541be32e713e4017a34f260da3fe8fa4a54385775c6f21acda0b8d31509e58bee6327ed94f50cad16249e106"
+ "ky_luc": 1798796312,
+ "win_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.2/NT_LichGio_CaiDat_1.1.2.exe",
+ "win_size": 78652322,
+ "win_sha256": "e06d167d5a8851ed0874471462da259ca79f3b0905bb798c0dcf66d7acb8abee",
+ "apk_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.2/NT_LichGio_1.1.2.apk",
+ "apk_size": 377507,
+ "apk_sha256": "901472a46e1e2feb1d1cdf00f5cb89b21b121992cc25a06888aca55ecf0fea52",
+ "apk_ma": 10102,
+ "sig": "b0cd0b0ff71c65bd189135e451881fb5bb14b3780803d0a865c92b7d5a489d9a215f1b6dc99fe2300d59705aa6a45872381efa9f2d83a586d3cba86149c1bf0b"
 }
