@@ -1,0 +1,16 @@
+{
+ "app": "lichgio",
+ "version": "1.1.0",
+ "date": "01/01/2027",
+ "notes": "- Khung “Sắp tới” trên Desktop máy tính và widget màn hình chính điện thoại.\n- Tự cập nhật: máy tính tự tải và hỏi trước khi cài, điện thoại báo có bản mới.",
+ "bat_buoc": false,
+ "ky_luc": 1798766749,
+ "win_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.0/NT_LichGio_CaiDat_1.1.0.exe",
+ "win_size": 78644797,
+ "win_sha256": "2e43193d0e0e0d07b360fc3a0ae13f39ca96c752abf376ae115e366b51c06b90",
+ "apk_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.0/NT_LichGio_1.1.0.apk",
+ "apk_size": 365079,
+ "apk_sha256": "6d8d4b5acc92e7f4c41bf761c30ce481e5212376149815c6d10952ee0199a555",
+ "apk_ma": 10100,
+ "sig": "f0466fe31f147eb8f7248814b915e602cc5f8f896451c62a14e99265aae974afe96d99f970246db9fc3ac7f7288e869341faef198f91eeba06b43efbd3497e02"
+}
