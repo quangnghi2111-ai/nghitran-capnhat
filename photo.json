@@ -1,11 +1,11 @@
 {
  "app": "photo",
- "version": "1.9.2",
- "date": "01/01/2027",
- "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.9.2_Setup.exe",
- "size": 93323659,
- "sha256": "5dc03db93ba02756861941d9e64e0eadc3da1f17e9d7c2299649ffd9bf328dd7",
- "notes": "- Kích hoạt bằng mã mới dạng NTPHO-XXXX-XXXX-XXXX (cần mạng lúc kích hoạt, sau đó dùng 15 ngày không cần mạng)\n- Đổi máy: tự chuyển mã sang máy mới ngay trong phần mềm (2 lần mỗi năm)\n- Mã kích hoạt cũ và mã dùng thử vẫn dùng bình thường, không cần nhập lại\n- Có vấn đề hay góp ý xin liên hệ: 0938084583 (zalo anh Nghi)\n- Cám ơn Quý khách!!!",
+ "version": "1.9.3",
+ "date": "02/01/2027",
+ "url": "https://raw.githubusercontent.com/quangnghi2111-ai/nghitran-capnhat/tai-ve/NGHI_TRAN_Photo_1.9.3_Setup.exe",
+ "size": 93355729,
+ "sha256": "aa57f438c9138c66e338d4d8b1554882b78273b255a2f293f1e232aea2ce62eb",
+ "notes": "- Thêm nút Góp ý / Báo lỗi (ở thanh dưới cùng và trong Menu): gửi lỗi hoặc góp ý kèm ảnh chụp cửa sổ NT Photo, chưa có mạng thì tự gửi sau\n- Kích hoạt bằng mã mới dạng NTPHO-XXXX-XXXX-XXXX (cần mạng lúc kích hoạt, kích hoạt xong không phải nhập lại mã)\n- Mỗi mã dùng trên 1 máy; cần đổi máy thì nhắn Zalo để được hỗ trợ\n- Mã kích hoạt cũ và mã dùng thử vẫn dùng bình thường, không cần nhập lại\n- Có vấn đề hay góp ý xin liên hệ: 0938084583 (zalo anh Nghi)\n- Cám ơn Quý khách!!!",
  "bat_buoc": false,
- "sig": "d17e0057081e9ebb05655136523590ecb836adbe93c6c3d76c5806c90221a72f1dd10a7fd83c40e82951ea7dfb997954011b750e3f887f9819777ccc134e6507"
+ "sig": "e72ac061bc4533699bf5013ebd6132231b4f1065fd9f177a8a776d1727ca4035ca5614bf1e0f72923c21d47ac80f1ebd1d4d8d081627c0dba455e8662102c209"
 }
