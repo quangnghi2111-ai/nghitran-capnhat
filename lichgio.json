@@ -1,16 +1,16 @@
 {
  "app": "lichgio",
- "version": "1.1.2",
- "date": "01/01/2027",
- "notes": "- Thêm nút Góp ý / Báo lỗi (Cài đặt > Phiên bản và cập nhật): gửi thẳng cho Nghi Trần Software, kèm ảnh chụp cửa sổ app nếu cần.\n- Mất mạng vẫn viết được, có mạng app tự gửi.",
+ "version": "1.1.3",
+ "date": "02/01/2027",
+ "notes": "- Lời nhắn, thông báo và hướng dẫn trong app được viết lại rõ ràng, dễ hiểu hơn.",
  "bat_buoc": false,
- "ky_luc": 1798796312,
- "win_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.2/NT_LichGio_CaiDat_1.1.2.exe",
- "win_size": 78652322,
- "win_sha256": "e06d167d5a8851ed0874471462da259ca79f3b0905bb798c0dcf66d7acb8abee",
- "apk_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.2/NT_LichGio_1.1.2.apk",
+ "ky_luc": 1798857518,
+ "win_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.3/NT_LichGio_CaiDat_1.1.3.exe",
+ "win_size": 78652313,
+ "win_sha256": "b851cf0b3e7582bb0c955dabae515a1de8da7aabcc7548ea32d042e5153410db",
+ "apk_url": "https://github.com/quangnghi2111-ai/nghitran-capnhat/releases/download/lichgio-1.1.3/NT_LichGio_1.1.3.apk",
  "apk_size": 377507,
- "apk_sha256": "901472a46e1e2feb1d1cdf00f5cb89b21b121992cc25a06888aca55ecf0fea52",
- "apk_ma": 10102,
- "sig": "b0cd0b0ff71c65bd189135e451881fb5bb14b3780803d0a865c92b7d5a489d9a215f1b6dc99fe2300d59705aa6a45872381efa9f2d83a586d3cba86149c1bf0b"
+ "apk_sha256": "3ad2673c2cace39b39f5a8578b82db83b03715024aac93b76eb063f62b692b43",
+ "apk_ma": 10103,
+ "sig": "27a2e2999ebb3d68304fc4bfe60296e841f8a170dcd4219d5d44e871dce6982c7d089fc74dead60bb93ef1bc4080f2ab8d3e19d5f5661997c58a1c76bdb40304"
 }
