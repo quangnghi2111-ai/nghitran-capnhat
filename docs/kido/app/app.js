@@ -363,11 +363,11 @@
       var lt = leftToday(st), all = st.limit + st.bonus, pct = all > 0 ? Math.min(100, Math.round(100 * (st.used / 60) / all)) : 0;
       out += '<div class="card"><div class="between" style="align-items:flex-end"><div><div class="muted">Còn lại hôm nay</div><div class="big">' + mins(lt) + '</div></div>' +
         '<div class="muted" style="text-align:right">Hôm nay đã dùng<br><b style="color:var(--ink);font-size:15px">' + dur(st.used) + '</b></div></div>' +
-        '<div class="bar" role="img" aria-label="Đã dùng ' + pct + '%"><div style="width:' + pct + '%"></div></div>' + nextGrid(st, rule) + '</div>';
+        '<div class="bar" role="img" aria-label="Đã dùng ' + pct + '%"><div style="width:' + pct + '%"></div></div>' + winLine(st) + nextGrid(st, rule) + '</div>';
     } else {
       out += '<div class="card"><div class="between" style="align-items:flex-end"><div><div class="muted">Hôm nay</div><div style="font-size:26px;font-weight:800;line-height:1.15">Không giới hạn giờ</div></div>' +
         '<div class="muted" style="text-align:right">Hôm nay đã dùng<br><b style="color:var(--ink);font-size:15px">' + dur(st.used) + '</b></div></div>' +
-        '<div class="muted">Lịch hôm nay để Tối đa mỗi ngày = 0 (Không giới hạn), nên không có ô Giờ được dùng hôm nay. Máy chỉ khóa khi tới lượt nghỉ' + (st.bed ? ' hoặc tới Giờ ngủ ' + h(st.bed.split('–')[0]) : '') + '.</div>' + nextGrid(st, rule) + '</div>';
+        '<div class="muted">Lịch hôm nay không đặt Tổng tối đa cả ngày, nên không có ô Giờ được dùng hôm nay. Máy khóa khi hết giờ của khung giờ, tới lượt nghỉ' + (st.bed ? ' hoặc tới Giờ ngủ ' + h(st.bed.split('–')[0]) : '') + '.</div>' + winLine(st) + nextGrid(st, rule) + '</div>';
     }
     if (st.unlockUntil && !st.locked && !st.paused) out += '<div class="note green">Đang mở thêm tới ' + h(isoHm(st.unlockUntil)) + ' (phụ huynh mở). Bấm "Hủy mở khóa" để về theo lịch.</div>';
     if (rule && rule.breakOn && !st.locked && !st.paused) {
@@ -398,6 +398,13 @@
     out += '<div class="card"><h2>Điện thoại này</h2><div class="muted">Mã máy ' + h(m.mid) + ' · NT Kido ' + h(m.ver) + '</div><div class="grid2"><button class="btn" data-act="rename">Đổi tên máy</button><button class="btn warn" data-act="unpair">Gỡ ghép máy này</button></div></div>';
     return out;
   }
+  // 1.2.2: khung giờ đang dùng có tối đa riêng
+  function winLine(st) {
+    if (!(st.winLimit > 0) || !st.win) return '';
+    var all = st.winLimit + (st.bonus || 0), u = Math.min(st.winUsed || 0, all);
+    return '<div class="sec muted">Khung ' + h(st.win) + ': đã dùng <b style="color:var(--ink)">' + mins(u) + '</b> / ' + mins(all) + ' · còn ' + mins(Math.max(0, all - u)) + '</div>';
+  }
+
   function nextGrid(st, rule) {
     var a = '', b = '';
     if (rule && rule.breakOn && st.sessionUsed >= 0) { var r = Math.max(0, rule.use - st.sessionUsed); a = '<div><div class="muted">Nghỉ giải lao tiếp theo</div><b>' + addHm(st.now, r) + ' (sau ' + r + ' phút)</b></div>'; }
@@ -405,10 +412,53 @@
     return a || b ? '<div class="grid2 sec">' + (a || '<div></div>') + b + '</div>' : '';
   }
 
+  // ------------------------------------------------------------ lịch theo từng khoảng giờ (1.2.2)
+  // Giống hệt Rule.NormalizeRule / FixCompat trong NT Kido (Common.cs); trước khi gửi luôn gọi fixCompat. DayMax = Tổng tối đa cả ngày; Limit và nghỉ giải lao
+  // của lịch là ô cho máy bản cũ (≤ 1.2.1): tổng tối đa (hoặc tổng tối đa các khoảng) và nghỉ giải lao chặt nhất.
+  function ci(v, lo, hi, def) { v = v == null || v === '' || isNaN(+v) ? def : Math.round(+v); return v < lo ? lo : v > hi ? hi : v; }
+  function hmv(s) { var m = /^(\d{1,2})[:h.]?(\d{0,2})$/.exec(String(s || '').trim()); if (!m) return -1; var a = +m[1], b = m[2] ? +m[2] : 0; if (a > 24 || b > 59) return -1; if (a === 24) { a = 23; b = 59; } return a * 60 + b; }
+  function compatLimit(r) {
+    if (r.DayMax > 0) return r.DayMax;
+    if (r.Wins.length && r.Wins.every(function (w) { return w.Limit > 0; })) return Math.min(1440, r.Wins.reduce(function (a, w) { return a + w.Limit; }, 0));
+    return 0;
+  }
+  function brkOf(r) {
+    var on = r.Wins.filter(function (w) { return w.BreakOn; });
+    return { on: on.length > 0, use: on.length ? Math.min.apply(null, on.map(function (w) { return w.BreakUse; })) : 60, rest: on.length ? Math.max.apply(null, on.map(function (w) { return w.BreakRest; })) : 15 };
+  }
+  function fixCompat(r) {
+    r.Limit = compatLimit(r);
+    if (!r.Wins.length) return r;
+    var b = brkOf(r); r.BreakOn = b.on; r.BreakUse = b.use; r.BreakRest = b.rest;
+    return r;
+  }
+  function normRule(r) {
+    r.Days = r.Days && r.Days.length === 7 ? r.Days : [false, false, false, false, false, false, false];
+    r.Wins = (r.Wins || []).filter(function (w) { return w && hmv(w.From) >= 0 && hmv(w.To) >= 0 && hmv(w.From) !== hmv(w.To); });
+    r.Limit = ci(r.Limit, 0, 1440, 0); r.BreakOn = !!r.BreakOn;
+    r.BreakUse = ci(r.BreakUse, 15, 240, 60); r.BreakRest = ci(r.BreakRest, 15, 120, 15);
+    if (r.DayMax == null || r.DayMax < 0) {
+      r.DayMax = r.Limit;   // lịch kiểu cũ: giữ nguyên hành vi
+      r.Wins.forEach(function (w) { w.Limit = 0; w.BreakOn = r.BreakOn; w.BreakUse = r.BreakUse; w.BreakRest = r.BreakRest; });
+    }
+    r.DayMax = ci(r.DayMax, 0, 1440, 0);
+    r.Wins.forEach(function (w) { w.Limit = ci(w.Limit, 0, 1440, 0); w.BreakOn = !!w.BreakOn; w.BreakUse = ci(w.BreakUse, 15, 240, 60); w.BreakRest = ci(w.BreakRest, 15, 120, 15); });
+    return fixCompat(r);
+  }
+  function verLt(a, b) {
+    var x = String(a || '0').split('.'), y = String(b || '0').split('.');
+    for (var i = 0; i < 3; i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d < 0; }
+    return false;
+  }
+  if (typeof window !== 'undefined') window.NTKidoLich = { normRule: normRule, fixCompat: fixCompat, verLt: verLt };
+
   // ------------------------------------------------------------ nháp cài đặt
   function draft(p, sec) {
     var d = DRAFT[p];
-    if (!d || d.sec !== sec) { d = DRAFT[p] = { sec: sec, cfg: JSON.parse(JSON.stringify(M[p].cfg || {})), dirty: false }; }
+    if (!d || d.sec !== sec) {
+      d = DRAFT[p] = { sec: sec, cfg: JSON.parse(JSON.stringify(M[p].cfg || {})), dirty: false };
+      if (sec === 'schedule') (d.cfg.Rules = d.cfg.Rules || []).forEach(normRule);
+    }
     return d;
   }
   function saveBar(p, sec, label) {
@@ -422,8 +472,15 @@
   function sw(id, on, label) { return '<label class="sw"><input type="checkbox" id="' + id + '" data-sw="' + id + '"' + (on ? ' checked' : '') + '><span></span><b class="sr">' + h(label) + '</b></label>'; }
 
   // ------------------------------------------------------------ Lịch
+  function brkBlock(key, o, label) {
+    return '<div class="between" style="margin-top:6px"><span>Nghỉ giải lao</span>' + sw('b' + key, o.BreakOn, label) + '</div>' +
+      (o.BreakOn ? '<div class="grid2" style="margin-top:6px"><div><div class="muted small">Dùng liên tục</div>' + stepper('u' + key, o.BreakUse + ' phút', '', true) + '</div>' +
+        '<div><div class="muted small">thì nghỉ</div>' + stepper('r' + key, o.BreakRest + ' phút', '', true) + '</div></div>' : '<div class="muted small">Tắt – dùng liên tục được</div>');
+  }
   function tSchedule(p, m) {
-    var c = draft(p, 'schedule').cfg, out = '<div class="muted">Mỗi lịch áp dụng cho các ngày đã chọn. Ngày không thuộc lịch nào: được dùng tự do.</div>';
+    var c = draft(p, 'schedule').cfg, out = '<div class="muted">Mỗi lịch áp dụng cho các ngày đã chọn; mỗi khoảng giờ có tối đa và nghỉ giải lao riêng. Ngày không thuộc lịch nào: được dùng tự do.</div>';
+    if (m && m.ver && verLt(m.ver, '1.2.2'))
+      out += '<div class="note blue">Máy này đang chạy NT Kido ' + h(m.ver) + '. Tối đa và nghỉ giải lao riêng từng khoảng giờ cần NT Kido 1.2.2 trở lên (máy tự cập nhật). Trước khi cập nhật, máy áp chung cho cả ngày: tổng tối đa (hoặc cộng tối đa các khoảng) và mức nghỉ giải lao chặt nhất.</div>';
     var rules = c.Rules || [];
     rules.forEach(function (r, i) {
       out += '<div class="card"><div class="between"><h2>Lịch ' + (i + 1) + '</h2><button class="btn sm warn" data-r="del" data-i="' + i + '">Xóa lịch</button></div>' +
@@ -433,18 +490,18 @@
         }).join('') + '</div>' +
         '<div class="muted" style="font-weight:600">Được dùng trong giờ</div>' +
         (r.Wins.length ? r.Wins.map(function (w, k) {
-          return '<div class="row"><input type="time" id="w' + i + 'a' + k + '" data-w="from" data-i="' + i + '" data-k="' + k + '" value="' + h(w.From) + '" aria-label="Từ"><span>–</span>' +
-            '<input type="time" id="w' + i + 'b' + k + '" data-w="to" data-i="' + i + '" data-k="' + k + '" value="' + h(w.To) + '" aria-label="Đến"><button class="btn sm" data-r="delwin" data-i="' + i + '" data-k="' + k + '" aria-label="Bỏ khoảng giờ">×</button></div>';
-        }).join('') : '<div class="row"><span class="pill p-teal">Cả ngày</span></div>') +
+          var key = i + '_' + k;
+          return '<div class="sec" style="border:1px solid var(--line,#dde2ec);border-radius:10px;padding:8px 10px">' +
+            '<div class="row"><input type="time" id="w' + i + 'a' + k + '" data-w="from" data-i="' + i + '" data-k="' + k + '" value="' + h(w.From) + '" aria-label="Từ"><span>–</span>' +
+            '<input type="time" id="w' + i + 'b' + k + '" data-w="to" data-i="' + i + '" data-k="' + k + '" value="' + h(w.To) + '" aria-label="Đến"><button class="btn sm" data-r="delwin" data-i="' + i + '" data-k="' + k + '" aria-label="Bỏ khoảng giờ">×</button></div>' +
+            '<div class="muted small" style="margin-top:6px">Tối đa trong khoảng này</div>' + stepper('wl' + key, w.Limit > 0 ? mins(w.Limit) : 'Không giới hạn', '', true) +
+            brkBlock('w' + key, w, 'Nghỉ giải lao khoảng ' + w.From + '–' + w.To) + '</div>';
+        }).join('') : '<div class="sec" style="border:1px solid var(--line,#dde2ec);border-radius:10px;padding:8px 10px"><div class="row"><span class="pill p-teal">Cả ngày</span></div>' +
+          brkBlock('a' + i, r, 'Nghỉ giải lao lịch ' + (i + 1)) + '</div>') +
         '<button class="btn sm" data-r="addwin" data-i="' + i + '" style="align-self:flex-start">+ Thêm khoảng giờ</button>' +
-        '<div class="sec"><div class="muted" style="font-weight:600;margin-bottom:6px">Tối đa mỗi ngày</div>' + stepper('lim' + i, r.Limit > 0 ? r.Limit + ' phút' : 'Không giới hạn') +
-        '<div class="muted small" style="margin-top:4px">0–1440 phút, bước 15. Chọn 0 = Không giới hạn.</div></div>' +
-        '<div class="sec"><div class="between"><b>Nghỉ giải lao</b>' + sw('brk' + i, r.BreakOn, 'Nghỉ giải lao lịch ' + (i + 1)) + '</div>' +
-        (r.BreakOn ? '<div class="grid2" style="margin-top:8px"><div><div class="muted small">Dùng liên tục</div>' + stepper('use' + i, r.BreakUse + ' phút', '', true) + '</div>' +
-          '<div><div class="muted small">thì nghỉ</div>' + stepper('rest' + i, r.BreakRest + ' phút', '', true) + '</div></div>' +
-          '<div class="muted small">Dùng liên tục 15–240 phút (bước 15), nghỉ 15–120 phút (bước 5). Bé rời máy đủ số phút nghỉ thì tự tính là đã nghỉ.</div>' +
-          '<button class="btn link" data-go="help" style="align-self:flex-start">Nghỉ giải lao tính thế nào?</button>'
-          : '<div class="muted">Tắt – dùng liên tục được</div>') + '</div></div>';
+        '<div class="sec"><div class="muted" style="font-weight:600;margin-bottom:6px">Tổng tối đa cả ngày</div>' + stepper('lim' + i, r.DayMax > 0 ? mins(r.DayMax) : 'Không giới hạn') +
+        '<div class="muted small" style="margin-top:4px">Cộng chung mọi khoảng giờ, bước 15 phút. Bớt tới hết = Không giới hạn.</div>' +
+        '<button class="btn link" data-go="help" style="align-self:flex-start">Nghỉ giải lao tính thế nào?</button></div></div>';
     });
     out += '<button class="btn" data-r="add">+ Thêm lịch</button>';
     out += '<div class="card"><div class="between"><div><h2>Giờ ngủ</h2><div class="muted">khóa máy mỗi ngày</div></div>' + sw('bed', c.BedOn, 'Giờ ngủ') + '</div>' +
@@ -694,28 +751,34 @@
   });
 
   function stepKey(p, key, dir) {
-    var m = /^(lim|use|rest|app)(\d+)$/.exec(key); if (!m) return;
+    var m = /^(lim|app|wl|uw|rw|ua|ra)(\d+)(?:_(\d+))?$/.exec(key); if (!m) return;
     var i = +m[2];
     if (m[1] === 'app') { var da = draft(p, 'apps'), a = da.cfg.Apps[i]; a.Limit = clamp(a.Limit + dir * 5, 5, 600); markDirty(p); render(); return; }
-    var c = draft(p, 'schedule').cfg, r = c.Rules[i];
-    if (m[1] === 'lim') r.Limit = clamp(r.Limit + dir * 15, 0, 1440);
-    if (m[1] === 'use') r.BreakUse = clamp(r.BreakUse + dir * 15, 15, 240);
-    if (m[1] === 'rest') r.BreakRest = clamp(r.BreakRest + dir * 5, 15, 120);
-    markDirty(p); render();
+    var c = draft(p, 'schedule').cfg, r = c.Rules[i], o = m[3] != null ? r.Wins[+m[3]] : r;
+    if (!o) return;
+    if (m[1] === 'lim') r.DayMax = clamp(r.DayMax + dir * 15, 0, 1440);
+    if (m[1] === 'wl') o.Limit = clamp(o.Limit + dir * 15, 0, 1440);
+    if (m[1] === 'uw' || m[1] === 'ua') o.BreakUse = clamp(o.BreakUse + dir * 15, 15, 240);
+    if (m[1] === 'rw' || m[1] === 'ra') o.BreakRest = clamp(o.BreakRest + dir * 5, 15, 120);
+    fixCompat(r); markDirty(p); render();
   }
 
   function ruleAct(p, what, i, day, k) {
     var c = draft(p, 'schedule').cfg;
     c.Rules = c.Rules || [];
-    if (what === 'add') c.Rules.push({ Days: [false, false, false, false, false, false, false], Wins: [], Limit: 120, BreakOn: false, BreakUse: 60, BreakRest: 15 });
+    if (what === 'add') c.Rules.push({ Days: [false, false, false, false, false, false, false], Wins: [], DayMax: 120, Limit: 120, BreakOn: false, BreakUse: 60, BreakRest: 15 });
     else if (what === 'del') { if (!confirm('Xóa Lịch ' + (i + 1) + '?')) return; c.Rules.splice(i, 1); }
     else if (what === 'day') {
       var on = !c.Rules[i].Days[day];
       if (on) c.Rules.forEach(function (r, j) { if (j !== i) r.Days[day] = false; });
       c.Rules[i].Days[day] = on;
     }
-    else if (what === 'addwin') c.Rules[i].Wins.push({ From: '08:00', To: '21:00' });
-    else if (what === 'delwin') c.Rules[i].Wins.splice(k, 1);
+    else if (what === 'addwin') {
+      var rr = c.Rules[i], first = !rr.Wins.length;   // khoảng đầu tiên lấy nghỉ giải lao đang đặt cho cả ngày
+      rr.Wins.push({ From: '08:00', To: '21:00', Limit: 0, BreakOn: first ? rr.BreakOn : false, BreakUse: first ? rr.BreakUse : 60, BreakRest: first ? rr.BreakRest : 15 });
+      fixCompat(rr);
+    }
+    else if (what === 'delwin') { c.Rules[i].Wins.splice(k, 1); fixCompat(c.Rules[i]); }
     else if (what === 'sday') c.StudyDays[day] = !c.StudyDays[day];
     markDirty(p); render();
   }
@@ -723,8 +786,8 @@
   app.addEventListener('change', function (e) {
     var t = e.target, d = t.dataset, p = V.ptok;
     if (d.sw) {
-      var id = d.sw, mm = /^brk(\d+)$/.exec(id);
-      if (mm) { draft(p, 'schedule').cfg.Rules[+mm[1]].BreakOn = t.checked; }
+      var id = d.sw, mm = /^b(a|w)(\d+)(?:_(\d+))?$/.exec(id);
+      if (mm) { var rb = draft(p, 'schedule').cfg.Rules[+mm[2]], ob = mm[1] === 'w' ? rb.Wins[+mm[3]] : rb; if (ob) ob.BreakOn = t.checked; fixCompat(rb); }
       else if (id === 'bed') draft(p, 'schedule').cfg.BedOn = t.checked;
       else if (id === 'study') draft(p, 'schedule').cfg.StudyOn = t.checked;
       else if (id === 'LockTools') draft(p, 'apps').cfg.LockTools = t.checked;
@@ -755,6 +818,7 @@
       var bad = null;
       (c.Rules || []).forEach(function (r, i) { r.Wins.forEach(function (w) { if (!w.From || !w.To || w.From === w.To) bad = 'Lịch ' + (i + 1) + ': khoảng giờ chưa đúng.'; }); });
       if (bad) { toast(bad); return; }
+      (c.Rules || []).forEach(fixCompat);
       ['Rules', 'BedOn', 'BedFrom', 'BedTo', 'StudyOn', 'StudyFrom', 'StudyTo', 'StudyDays'].forEach(function (k) { part[k] = c[k]; });
     } else if (sec === 'web') ['Filter', 'BlockSocial', 'BlockGames', 'BlockVideo', 'BlockSites', 'AllowSites'].forEach(function (k) { part[k] = c[k]; });
     else ['Apps', 'LockTools'].forEach(function (k) { part[k] = c[k]; });
