@@ -1,5 +1,5 @@
 // NT Kido – app phụ huynh: lưu sẵn vỏ trang để mở nhanh; dữ liệu máy luôn lấy mới từ máy chủ.
-var C = 'ntkido-app-v1';
+var C = 'ntkido-app-v2';
 var FILES = ['./', 'index.html', 'app.js', 'ed.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
